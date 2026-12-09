@@ -3,8 +3,8 @@ title: "General Learning Map - 通用核心能力大綱"
 type: outline
 status: active
 created: 2025-11-10
-updated: 2026-11-06
-version: "2.18"
+updated: 2026-12-08
+version: "2.19"
 project: LearningMap
 author: maple
 tags:
@@ -764,6 +764,7 @@ mindmap
 - [clarification-wish-and-plan.md](./clarification-wish-and-plan.md) - 澄清：許願與計畫的一體兩面（實務層鉸鏈）
 - [know-your-unknowns.md](./know-your-unknowns.md) - Know Your Unknowns：四象限與三階段技巧（實務層工具箱）
 - [agent-work-forms.md](./agent-work-forms.md) - 與 Agent 協作的形態：Pairing / 委派 / 自主 Loop（實務層收頂）
+- [automation-trigger-and-wait.md](./automation-trigger-and-wait.md) - 自動化的觸發與等待：herdr 長輪詢、排程對帳與交件驗收
 - [atomization-context-isolation.md](./atomization-context-isolation.md) - 原子化＝Context 隔離：什麼時候切、什麼時候絕不能切（沙漏、L1–L4 複用、TheJournalism v4 案例）
 
 ### 術語與環境
@@ -799,6 +800,7 @@ mindmap
 | 2.16 | 2026-07-29 | 術語與環境索引收錄 supplement-industry-terminology.md 與 classification-terminology.md；1.2 營養補充品產業知識加指路（認證標準與法規環境已收進術語文）；1.3 分類法類型的「面向式」改為「分面式」——facet 中文定案為「分面」（依國教院《圖書館學與資訊科學大辭典》「分面式分類法」），「面向」已被 aspect 義佔用（thejournalism.md 8 處） | Dustin |
 | 2.17 | 2026-08-14 | paradigm-shift-task-to-wish.md 升 v1.1：補入第三次反轉（2026-02 agentic engineering），並修正「2025-04 起重心移到 loop 與驗收」的時間線錯誤（loop 是 2025-11、驗收是 2026-01）；參考文件索引該行描述同步改為「三次反轉」 | maple |
 | 2.18 | 2026-11-06 | 術語與環境索引收錄 design-token-component-layers.md（token 三層、元件依賴分層、variant） | yijou14 |
+| 2.19 | 2026-12-08 | 參考文件索引收錄 automation-trigger-and-wait.md（herdr 長輪詢、排程對帳與交件驗收） | Dustin |
 
 ---
 
