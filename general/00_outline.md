@@ -3,8 +3,8 @@ title: "General Learning Map - 通用核心能力大綱"
 type: outline
 status: active
 created: 2025-11-10
-updated: 2026-12-08
-version: "2.19"
+updated: 2026-12-10
+version: "2.20"
 project: LearningMap
 author: maple
 tags:
@@ -765,6 +765,7 @@ mindmap
 - [know-your-unknowns.md](./know-your-unknowns.md) - Know Your Unknowns：四象限與三階段技巧（實務層工具箱）
 - [agent-work-forms.md](./agent-work-forms.md) - 與 Agent 協作的形態：Pairing / 委派 / 自主 Loop（實務層收頂）
 - [automation-trigger-and-wait.md](./automation-trigger-and-wait.md) - 自動化的觸發與等待：herdr 長輪詢、排程對帳與交件驗收
+- [stigmergy-trails-log.md](./stigmergy-trails-log.md) - 痕跡式協調（Stigmergy）：螞蟻、黏菌與 SOP.md 的 trails.log 衰減計分
 - [atomization-context-isolation.md](./atomization-context-isolation.md) - 原子化＝Context 隔離：什麼時候切、什麼時候絕不能切（沙漏、L1–L4 複用、TheJournalism v4 案例）
 
 ### 術語與環境
@@ -801,6 +802,7 @@ mindmap
 | 2.17 | 2026-08-14 | paradigm-shift-task-to-wish.md 升 v1.1：補入第三次反轉（2026-02 agentic engineering），並修正「2025-04 起重心移到 loop 與驗收」的時間線錯誤（loop 是 2025-11、驗收是 2026-01）；參考文件索引該行描述同步改為「三次反轉」 | maple |
 | 2.18 | 2026-11-06 | 術語與環境索引收錄 design-token-component-layers.md（token 三層、元件依賴分層、variant） | yijou14 |
 | 2.19 | 2026-12-08 | 參考文件索引收錄 automation-trigger-and-wait.md（herdr 長輪詢、排程對帳與交件驗收） | Dustin |
+| 2.20 | 2026-12-10 | 參考文件索引收錄 stigmergy-trails-log.md（痕跡式協調與 trails.log 衰減計分） | maple |
 
 ---
 

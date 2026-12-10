@@ -41,6 +41,7 @@ LuminNexus-LearningMap/
 │   ├── know-your-unknowns.md         # 四象限與三階段技巧（實務層）
 │   ├── agent-work-forms.md           # Pairing/委派/自主 Loop（實務層收頂）
 │   ├── automation-trigger-and-wait.md # herdr 派工：長輪詢、排程對帳與交件驗收
+│   ├── stigmergy-trails-log.md       # 痕跡式協調（Stigmergy）與 trails.log 衰減計分
 │   ├── refactor-context-allocation.md # 重構的 Context 分配：無知的眼／狀況內／乾淨的手
 │   ├── atomization-context-isolation.md # 原子化＝Context 隔離：何時切、何時絕不能切
 │   ├── knowledge-management.md
@@ -59,6 +60,7 @@ LuminNexus-LearningMap/
 │   ├── speckit.md           # Speckit tool guide (SDD implementation)
 │   ├── ai-tools.md          # AI Coding Agent, Canvas, API 參考
 │   ├── external-services.md # 外部服務 (Keepa, Oxylabs, Jina AI, MarkItDown)
+│   ├── sop-md.md            # SOP.md 評估紀錄（外部開源專案，含金絲雀發版說明）
 │   └── google-product-category-intro.md # Google 商品分類標準
 ├── data-sources/            # Data source documentation
 │   ├── data-sources-guide.md # 資料來源與關聯欄位指南
@@ -111,7 +113,7 @@ LuminNexus-LearningMap/
 - STRUCTURE.md describes the **target architecture**
 - **general/** has outline, topic files, and reference docs (unix-linux, data-engineering, Claude Code 系列, ContextOps, terminology 等)
 - **roles/** has outline files and role guides (testing, ui-ux, crawler-engineer, project-manager)
-- **tools/** has: speckit.md, ai-tools.md, external-services.md, google-product-category-intro.md
+- **tools/** has: speckit.md, ai-tools.md, external-services.md, sop-md.md, google-product-category-intro.md
 - **data-sources/** has: data-sources-guide.md and subdirectories (dsld, keepa, shopify)
 - **projects/** has per-system docs (alchemymind, atlasvault, prismavision, stillflow)
 - **slides/** holds Marp presentations; folders use `YYYY-MM-DD` naming (see slides/policy.md); generated files (merged.md, document.md, *.pdf) are gitignored
