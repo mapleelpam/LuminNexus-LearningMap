@@ -82,8 +82,36 @@
   function countTree(node) {
     return node.files.length + node.children.reduce((n, c) => n + countTree(c), 0);
   }
+  // 最新發布：依建立日期由新到舊一列一篇；預設露出最近 3 個發布日的教材，每次再往前多 3 個發布日
+  const LATEST_STEP = 3;
+  let latestDays = LATEST_STEP;
+  function latestHtml() {
+    const shown = [], dates = new Set();
+    for (const it of DATA.latest) {
+      if (!dates.has(it.created)) {
+        if (dates.size >= latestDays) break;
+        dates.add(it.created);
+      }
+      shown.push(it);
+    }
+    const rows = shown.map(it => `
+        <a class="lrow" href="#/doc/${it.path}">
+          <span class="fh"><span class="fd">${esc(it.created)}</span><span class="fc"><em>${esc(it.category.join(' › '))}</em></span></span>
+          <span class="ft">${esc(docTitle(it.path))}</span>
+          <span class="fa">${esc(DATA.docs[it.path].author || '')}</span>
+        </a>`).join('');
+    const more = shown.length < DATA.latest.length
+      ? `<a class="morebtn" href="javascript:void(0)" data-more-latest>更早的發布</a>` : '';
+    return `
+      <div class="latest">
+        <div class="lhead"><h3>🆕 最新發布</h3><small>最近新增的教材</small></div>
+        ${rows}${more}
+      </div>`;
+  }
+
   function renderHome() {
     const cfg = DATA.config;
+    latestDays = LATEST_STEP;
     const tracks = cfg.generalTracks.map(t => `
       <div class="track">
         <h4>${esc(t.icon)} ${esc(t.title)}</h4>
@@ -111,6 +139,7 @@
         <span class="underline"></span>
         <p>${esc(cfg.heroText)}</p>
       </div>
+      <div class="home-sec" id="latest-sec">${latestHtml()}</div>
       <div class="home-sec">
         <div class="sec-title">① 通用核心能力 <small>所有角色的共同起點，穿插在各路徑的 Day 1–3</small></div>
         <div class="general-band">
@@ -126,6 +155,12 @@
         <div class="sec-title">③ 參考資料庫 <small>不用循序讀，需要時查閱</small></div>
         <div class="reflib">${refs}</div>
       </div>`;
+    document.querySelector('#latest-sec').addEventListener('click', e => {
+      if (!e.target.closest('[data-more-latest]')) return;
+      e.preventDefault();
+      latestDays += LATEST_STEP;
+      document.querySelector('#latest-sec').innerHTML = latestHtml();
+    });
     document.title = cfg.siteName;
     window.scrollTo(0, 0);
   }

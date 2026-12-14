@@ -104,6 +104,7 @@ def main():
                 "author": fm.get("author", ""),
                 "version": str(fm.get("version") or ""),
                 "updated": str(fm.get("updated") or ""),
+                "created": str(fm.get("created") or ""),
                 "tags": fm.get("tags") or [],
                 "summary": str(fm.get("summary", "")).strip(),
             }
@@ -139,6 +140,22 @@ def main():
             tree["children"].sort(key=lambda c: rank.get(Path(c["dir"]).name, len(order)))
         ref_trees[sec["id"]] = tree
 
+    # 最新發布：依 frontmatter created 由新到舊；無 created、hideFromNav 的不列入
+    # 分類標籤：第一層沿用網站現有名稱（參考資料庫各區標題、通用核心能力、角色路徑），第二層用 dirLabels
+    top_labels = {"general": "通用核心能力", "roles": "角色路徑"}
+    for sec in config["refSections"]:
+        top_labels[sec["dir"]] = sec["title"]
+    latest = []
+    for rel, meta in docs.items():
+        if rel in hidden or not re.match(r"^\d{4}-\d{2}-\d{2}$", meta["created"]):
+            continue
+        parts = rel.split("/")
+        cat = [top_labels.get(parts[0], parts[0])]
+        if len(parts) > 2:
+            cat.append(dir_labels.get(parts[1], parts[1]))
+        latest.append({"path": rel, "created": meta["created"], "category": cat})
+    latest.sort(key=lambda x: (x["created"], x["path"]), reverse=True)
+
     # 組 dist
     if DIST.exists():
         shutil.rmtree(DIST)
@@ -167,6 +184,7 @@ def main():
         "config": config,
         "docs": docs,
         "refTrees": ref_trees,
+        "latest": latest,
     }
     (DIST / "data.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
     (DIST / "search.json").write_text(json.dumps(search_index, ensure_ascii=False), encoding="utf-8")
