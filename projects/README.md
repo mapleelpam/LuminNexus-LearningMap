@@ -3,8 +3,8 @@ title: "LuminNexus 專案文檔"
 type: overview
 status: active
 created: 2025-12-09
-updated: 2026-07-22
-version: "1.3"
+updated: 2026-12-27
+version: "1.5"
 project: LearningMap
 author: maple
 tags:
@@ -56,7 +56,8 @@ projects/
 │   ├── theforge.md
 │   ├── dsld-crawler.md
 │   ├── iherb-crawler.md
-│   └── dsldxkeepa.md
+│   ├── dsldxkeepa.md
+│   └── groundswell.md
 │
 ├── alchemymind/                   # Layer 2: 資料處理與分析
 │   ├── 00_overview.md
@@ -67,6 +68,7 @@ projects/
 │   ├── factum.md
 │   ├── eidos.md
 │   ├── thewatershed.md
+│   ├── tapestry.md
 │   └── shared.md
 │
 ├── prismavision/                  # Layer 3: 使用者介面與引擎
@@ -79,7 +81,8 @@ projects/
 │   ├── smartinsightengine.md
 │   ├── next.md
 │   ├── mcp.md
-│   └── thejournalism.md
+│   ├── thejournalism.md
+│   └── shiftstory.md
 │
 └── stillflow/                     # 文檔治理工具
     └── 00_overview.md
@@ -93,6 +96,7 @@ projects/
 - **Vault**: 中央資料庫 (Single Source of Truth)
 - **Crawlers**: DSLD, iHerb, Keepa 爬蟲
 - **TheForge**: ETL 層 (Pure ETL + Unified Forge)
+- **Groundswell**: 大眾搜尋資料 (大眾在搜什麼)
 
 **詳細文檔**: [atlasvault/00_overview.md](atlasvault/00_overview.md)
 
@@ -103,6 +107,7 @@ projects/
 - **TheArgus**: 異常檢測與驗證
 - **Factum**: Supplement Facts 圖片解析 (OCR + VLM)
 - **Eidos**: 供應鏈身分登記 (DogTag 身分卡)
+- **Tapestry**: 從 copal 宣稱判讀給誰用、何時用、方不方便 (測試中)
 
 **詳細文檔**: [alchemymind/00_overview.md](alchemymind/00_overview.md)
 
@@ -111,6 +116,7 @@ projects/
 - **PrismaVision-Next**: 前端介面
 - **MCP**: 協議介面
 - **TheJournalism**: 資料詮釋與報告生成 (Extract / Report / Narrate)
+- **ShiftStory**: 給保健食品從業者的市場判斷刊物
 
 **詳細文檔**: [prismavision/00_overview.md](prismavision/00_overview.md)
 
@@ -177,6 +183,7 @@ PrismaVision (SmartInsightEngine → Next/MCP → End Users)
 - [x] prismavision/mcp.md
 - [x] atlasvault/vault.md
 - [x] atlasvault/theforge.md
+- [x] atlasvault/groundswell.md
 - [x] alchemymind/thedistiller.md
 - [x] alchemymind/theweaver.md
 - [x] alchemymind/therefinery.md
@@ -184,7 +191,9 @@ PrismaVision (SmartInsightEngine → Next/MCP → End Users)
 - [x] alchemymind/factum.md
 - [x] alchemymind/eidos.md
 - [x] alchemymind/thewatershed.md
+- [x] alchemymind/tapestry.md
 - [x] prismavision/thejournalism.md
+- [x] prismavision/shiftstory.md
 - [x] stillflow/00_overview.md
 
 ### 🚧 待各團隊補充 (Skeleton 已建立)
@@ -296,6 +305,8 @@ PrismaVision (SmartInsightEngine → Next/MCP → End Users)
 | 1.1 | 2026-07-04 | maple | 更新文檔狀態表（多數文件已完成）、結構樹補 thedistiller/factum/stillflow |
 | 1.2 | 2026-07-20 | Dustin | 結構樹、Layer 2 清單、checklist 補上 eidos |
 | 1.3 | 2026-07-21 | Dustin | 新增 thejournalism，定位於 Layer 3 PrismaVision（資料消費側）|
+| 1.4 | 2026-12-22 | maple | 新增 groundswell（Layer 1）與 shiftstory（Layer 3）|
+| 1.5 | 2026-12-27 | maple | 新增 tapestry（Layer 2，測試中）|
 
 ### 下一步
 - [ ] 各團隊補充 skeleton 文檔

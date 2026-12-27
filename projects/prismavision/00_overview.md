@@ -3,8 +3,8 @@ title: "PrismaVision - 使用者介面與引擎層概覽"
 type: overview
 status: active
 created: 2025-12-09
-updated: 2026-07-22
-version: "1.1"
+updated: 2026-12-22
+version: "1.2"
 project: LearningMap
 author: maple
 tags:
@@ -19,7 +19,7 @@ audience:
   - all
 summary: |
   PrismaVision 系統概覽（Layer 3），涵蓋查詢引擎（SmartInsightEngine）、
-  前端介面（Next）、協議介面（MCP）與資料詮釋（TheJournalism）等子系統。
+  前端介面（Next）、協議介面（MCP）、資料詮釋（TheJournalism）與市場判斷刊物（ShiftStory）等子系統。
 ---
 
 # PrismaVision - 使用者介面與引擎層概覽
@@ -124,6 +124,13 @@ graph TB
 - **輸入**: `distiller.db` (AlchemyMind - TheDistiller,唯讀)、`config/*.yaml` 範圍定義
 - **輸出**: 圖表 PNG、互動儀表板、中英雙語研究報告 (md / PDF / HTML)
 - **詳細文檔**: [thejournalism.md](thejournalism.md)
+
+### 5. ShiftStory - 市場判斷刊物
+
+- **職責**: 查證保健品市場上真正在動什麼、流行的說法站不站得住,寫成給從業者看的中英文刊物
+- **與 TheJournalism 的差別**: TheJournalism 產出結構化分析報告,ShiftStory 一篇只講一個經過複驗的發現
+- **輸出**: 成稿交給 Astraline 挑選上站,草稿留在內部閱讀室
+- **詳細文檔**: [shiftstory.md](shiftstory.md)
 
 ---
 
@@ -233,6 +240,7 @@ sequenceDiagram
 - [next.md](next.md) - PrismaVision-Next 詳細說明
 - [mcp.md](mcp.md) - MCP 協議介面
 - [thejournalism.md](thejournalism.md) - TheJournalism 資料詮釋層
+- [shiftstory.md](shiftstory.md) - ShiftStory 市場判斷刊物
 
 ### 外部專案文檔
 - `LuminNexus-PrismaVision-SmartInsightEngine/README.md` - SI Engine README
@@ -285,6 +293,7 @@ sequenceDiagram
 |------|------|------|----------|
 | 1.0 | 2025-12-09 | Architecture Team | 初版建立 (待 PrismaVision Team 補充) |
 | 1.1 | 2026-07-21 | Dustin | 納入 TheJournalism 子系統 (自 AlchemyMind 移入),同步 summary、架構圖與資料流 |
+| 1.2 | 2026-12-22 | maple | 子系統列表補上 ShiftStory |
 
 ### 維護職責
 - **主要維護者**: PrismaVision Team

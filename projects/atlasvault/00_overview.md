@@ -3,8 +3,8 @@ title: "AtlasVault - 資料蒐集與 ETL 層概覽"
 type: overview
 status: active
 created: 2025-12-09
-updated: 2025-12-09
-version: "1.0"
+updated: 2026-12-22
+version: "1.1"
 project: LearningMap
 author: maple
 tags:
@@ -18,7 +18,7 @@ audience:
   - all
 summary: |
   AtlasVault 系統概覽（Layer 1），涵蓋資料蒐集爬蟲、中央資料庫（Vault）、
-  ETL 處理層（TheForge）等子系統。
+  ETL 處理層（TheForge），以及大眾搜尋資料（Groundswell）等子系統。
 ---
 
 # AtlasVault - 資料蒐集與 ETL 層概覽
@@ -133,6 +133,12 @@ graph TB
 
 **詳細文檔**: [theforge.md](theforge.md)
 
+### 4. Groundswell - 大眾搜尋資料
+- **職責**: 記錄大眾在 Google 上怎麼搜保健相關的詞,逐筆歸類並接回共用詞庫
+- **輸出**: `groundswell.db`,自成一條線,不經過 Vault 與 TheForge
+- **下游**: Fugue (畫面)、ShiftStory (找刊物題目,試用中)
+- **詳細文檔**: [groundswell.md](groundswell.md)
+
 ---
 
 ## 🔄 資料流程
@@ -222,6 +228,7 @@ sequenceDiagram
 - [dsld-crawler.md](dsld-crawler.md) - DSLD Crawler
 - [iherb-crawler.md](iherb-crawler.md) - iHerb Crawler
 - [dsldxkeepa.md](dsldxkeepa.md) - DSLD x Keepa 整合
+- [groundswell.md](groundswell.md) - Groundswell 大眾搜尋資料
 
 ### 外部專案文檔
 - `LuminNexus-AtlasVault-TheForge/docs/20251203_architecture_cycle.md` - TheForge 完整架構
@@ -261,6 +268,7 @@ sequenceDiagram
 | 版本 | 日期 | 作者 | 變更說明 |
 |------|------|------|----------|
 | 1.0 | 2025-12-09 | Architecture Team | 初版建立 (待 AtlasVault Team 補充) |
+| 1.1 | 2026-12-22 | maple | 子系統列表補上 Groundswell |
 
 ### 維護職責
 - **主要維護者**: AtlasVault Team

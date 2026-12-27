@@ -3,8 +3,8 @@ title: "AlchemyMind - 資料處理與分析層概覽"
 type: overview
 status: active
 created: 2025-12-09
-updated: 2026-10-21
-version: "2.0"
+updated: 2026-12-27
+version: "2.1"
 project: LearningMap
 author: maple
 tags:
@@ -22,7 +22,7 @@ audience:
 summary: |
   AlchemyMind 層的入口頁：一張圖看懂 Factum、AmazonCopal、Formulary、Eidos、TheWeaver、SpiderWeb、
   Carboniferous、Seatearth 怎麼把原始資料加工成 .db，經 TheTap 交接，由 TheDistiller 匯總成 distiller.db，
-  再交給 TheWatershed、TheJournalism 等下游。每個子系統一兩句加連結，並標出已退場的 TheRefinery 與舊 TheArgus。
+  再交給 TheWatershed、TheJournalism 等下游；另列測試中、還沒接上的 Tapestry。每個子系統一兩句加連結，並標出已退場的 TheRefinery 與舊 TheArgus。
 ---
 
 # AlchemyMind - 資料處理與分析層概覽
@@ -45,7 +45,7 @@ summary: |
 圖上每個方塊是一個 repo（程式碼倉庫，一個系統一個）。從左到右是資料被加工的順序。
 
 - **實線**：經過 TheTap 交接（為了好讀，圖上省略中間的 TheTap）。
-- **虛線**：不經過 TheTap，有四種：寫進對方的 repo、用 symlink（捷徑）讀對方的檔案、直接讀對方的 git repo（Triage → Factum）、規劃中還沒接上（Seatearth → Distiller）。
+- **虛線**：不經過 TheTap，有四種：寫進對方的 repo、用 symlink（捷徑）讀對方的檔案、直接讀對方的 git repo（Triage → Factum）、規劃中還沒接上（Seatearth → Distiller、Tapestry → Distiller）。
 - **為什麼要分**：經過 TheTap 的交接，上架前有品質檢查，出問題也能退回舊版。讀 git repo、symlink、規劃中這三種沒有這兩層保護；寫進對方 repo 的，最後仍由對方 repo 經 TheTap 發佈，一樣有檢查。
 
 ```mermaid
@@ -65,6 +65,7 @@ graph LR
         SW[SpiderWeb<br/>功效網]
         CA[Carboniferous<br/>宣稱編碼]
         SE[Seatearth<br/>宣稱 set]
+        TP[Tapestry<br/>AI 判給誰、何時用<br/>測試中]
     end
     subgraph S3[③ 匯總]
         DI[TheDistiller]
@@ -81,6 +82,7 @@ graph LR
     WE -.->|JSON<br/>寫進 repo| SW
     CO -->|copal.amazon.db| CA
     CO -->|copal.amazon.db| WE
+    CO -->|copal 四個 db| TP
     AV -->|keepa.db 等| EI
     FO -->|formulary.db| EI
     EI -->|eidos.db| CA
@@ -90,6 +92,7 @@ graph LR
     EI -->|eidos.db| DI
     SW -->|spiderweb.db| DI
     SE -.->|coalseam.db<br/>規劃中| DI
+    TP -.->|tapestry.usage.db<br/>還沒接上| DI
     DI -->|distiller.db| WA
     WA -->|watershed.db<br/>給下一版| DI
     DI -->|distiller.db| DOWN
@@ -101,9 +104,9 @@ graph LR
 
 1. **兩站不自己發 `.db`**：Factum 寫進 Formulary 的 repo、TheWeaver 寫進 SpiderWeb 的 repo，由 Formulary、SpiderWeb 發 `.db`。
 2. **Factum 的待處理清單直接讀 Triage 的 git repo**，不經 TheTap。
-3. **AmazonCopal 一份產出餵兩條線**：一條經 TheWeaver → SpiderWeb 進 Distiller；另一條經 Carboniferous → Seatearth 整理成宣稱 set。
+3. **AmazonCopal 一份產出餵兩條線**：一條經 TheWeaver → SpiderWeb 進 Distiller；另一條經 Carboniferous → Seatearth 整理成宣稱 set。Tapestry 也讀 copal，但還在測試。
 4. **TheWatershed 和 Distiller 互為上下游**：讀上一版 `distiller.db` 畫市場地圖，地圖再交給下一版 Distiller。
-5. **Seatearth 目前還沒接上 Distiller**。
+5. **Seatearth 和 Tapestry 目前都還沒接上 Distiller**。Tapestry 還沒有正式產出，TheTap 上也還沒有它的 `.db`。
 
 > 想看「哪份 `.db` 由誰交、誰取、線上是哪一版」，看 [TheTap](thetap.md) 的「📦 現在交接哪些 .db」。
 
@@ -129,6 +132,7 @@ graph LR
 | [Lapidary](lapidary.md) | 把 copal 的口味、證照宣稱用對照表查表成分類，不經 AI（2026-10-21 起接手 flavor） | `lapidary.db` → TheDistiller（v3.79.0 起） |
 | [Carboniferous](carboniferous.md) | 把宣稱句編成「主詞－述詞－受詞」的結構 | `amber.db` → Seatearth |
 | [Seatearth](seatearth.md) | 把編好的宣稱聚合成「一句話講得清楚」的宣稱 set | `coalseam.db` |
+| [Tapestry](tapestry.md)（測試中） | 用 AI 讀 copal 的宣稱句，判斷產品給誰用、何時用、方不方便 | `tapestry.usage.db`，**還沒有正式產出**；預定給 TheDistiller，還沒接上 |
 
 ### ③ 匯總與交接
 
@@ -199,3 +203,4 @@ TheTap 每晚從 **GitHub 上的 `main` 分支**（正式版那一條）抓檔�
 | 1.1 | 2026-07-20 | Dustin | 補充 Eidos 子系統說明,同步 summary 與架構圖 |
 | 1.2 | 2026-07-21 | Dustin | TheJournalism 改列 PrismaVision (Layer 3)，本層僅保留 TheDistiller 的下游出口與連結 |
 | 2.0 | 2026-10-19 | weiling | 原文大半過時，重整為入口頁：新增各 repo 關係全景圖與子系統一覽（補 TheTap、Formulary、SpiderWeb、AmazonCopal、Carboniferous、Seatearth、TheWatershed）；TheRefinery、舊 TheArgus、循環回饋架構改列「已退場」；新增 TheDistiller 與下游一節；移除未曾填寫的 Shared 與舊的處理能力、設計原則、關鍵概念各節 |
+| 2.1 | 2026-12-27 | maple | 新增 Tapestry（測試中）：子系統一覽與關係圖，Tapestry → TheDistiller 標為還沒接上 |

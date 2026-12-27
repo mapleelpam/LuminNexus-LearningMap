@@ -71,8 +71,8 @@ LuminNexus-LearningMap/
 │   ├── 00_architecture-overview.md
 │   ├── 01_data-flow.md
 │   ├── alchemymind/         # AlchemyMind (TheRefinery, TheWeaver, TheArgus, Factum...)
-│   ├── atlasvault/          # AtlasVault (crawlers, vault, theforge)
-│   ├── prismavision/        # PrismaVision (Smart Insight Engine, MCP)
+│   ├── atlasvault/          # AtlasVault (crawlers, vault, theforge, groundswell)
+│   ├── prismavision/        # PrismaVision (Smart Insight Engine, MCP, TheJournalism, ShiftStory)
 │   └── stillflow/           # Stillflow 文檔
 ├── slides/                  # Marp 簡報 (Stillflow ignore_paths，不需 frontmatter)
 │   ├── policy.md            # 簡報管理規範 (YYYY-MM-DD 資料夾命名)
