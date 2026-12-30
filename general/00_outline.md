@@ -3,8 +3,8 @@ title: "General Learning Map - 通用核心能力大綱"
 type: outline
 status: active
 created: 2025-11-10
-updated: 2026-12-10
-version: "2.20"
+updated: 2026-12-30
+version: "2.21"
 project: LearningMap
 author: maple
 tags:
@@ -768,6 +768,10 @@ mindmap
 - [stigmergy-trails-log.md](./stigmergy-trails-log.md) - 痕跡式協調（Stigmergy）：螞蟻、黏菌與 SOP.md 的 trails.log 衰減計分
 - [atomization-context-isolation.md](./atomization-context-isolation.md) - 原子化＝Context 隔離：什麼時候切、什麼時候絕不能切（沙漏、L1–L4 複用、TheJournalism v4 案例）
 
+### 工具設計
+- [script-vs-cli.md](./script-vs-cli.md) - Script 與 CLI 差在哪：以 TheTally 改版過程為例（入門）
+- [agent-first-cli-design.md](./agent-first-cli-design.md) - 為 Agent 重寫 CLI：MCP vs CLI 的判準與 Agent-First 設計慣例（進階）
+
 ### 術語與環境
 - [ai-data-terminology.md](./ai-data-terminology.md) - Infer / Derive / Reasoning 術語辨析
 - [supplement-industry-terminology.md](./supplement-industry-terminology.md) - 保健食品產業術語：標籤結構、成分角色、BI/BT/BP、voice 家族
@@ -803,6 +807,7 @@ mindmap
 | 2.18 | 2026-11-06 | 術語與環境索引收錄 design-token-component-layers.md（token 三層、元件依賴分層、variant） | yijou14 |
 | 2.19 | 2026-12-08 | 參考文件索引收錄 automation-trigger-and-wait.md（herdr 長輪詢、排程對帳與交件驗收） | Dustin |
 | 2.20 | 2026-12-10 | 參考文件索引收錄 stigmergy-trails-log.md（痕跡式協調與 trails.log 衰減計分） | maple |
+| 2.21 | 2026-12-30 | 參考文件索引新增「工具設計」，收錄 script-vs-cli.md 與先前漏列的 agent-first-cli-design.md | Dustin |
 
 ---
 

@@ -37,7 +37,7 @@ summary: |
 
 這篇回答這兩件事。前半（§1–§2）是**判斷**，所有角色都用得上；後半（§3–§5）是**設計**，主要給要動手做工具的人。
 
-> 📌 **前置**：本篇假設你讀過 [prompt-context-harness-engineering.md](./prompt-context-harness-engineering.md)——尤其「工具說明也佔白板空間」這件事。那是本篇整場爭論的起點。
+> 📌 **前置**：本篇假設你讀過 [prompt-context-harness-engineering.md](./prompt-context-harness-engineering.md)——尤其「工具說明也佔白板空間」這件事。那是本篇整場爭論的起點。還分不清 script 和 CLI 差在哪，先讀 [script-vs-cli.md](./script-vs-cli.md)。
 
 ---
 

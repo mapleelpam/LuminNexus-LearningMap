@@ -3,8 +3,8 @@ title: "LuminNexus 專案文檔"
 type: overview
 status: active
 created: 2025-12-09
-updated: 2026-12-27
-version: "1.5"
+updated: 2026-12-30
+version: "1.6"
 project: LearningMap
 author: maple
 tags:
@@ -69,6 +69,7 @@ projects/
 │   ├── eidos.md
 │   ├── thewatershed.md
 │   ├── tapestry.md
+│   ├── thetally.md
 │   └── shared.md
 │
 ├── prismavision/                  # Layer 3: 使用者介面與引擎
@@ -108,6 +109,7 @@ projects/
 - **Factum**: Supplement Facts 圖片解析 (OCR + VLM)
 - **Eidos**: 供應鏈身分登記 (DogTag 身分卡)
 - **Tapestry**: 從 copal 宣稱判讀給誰用、何時用、方不方便 (測試中)
+- **TheTally**: 把社群用詞對到貨架上的成分和功效 (對照檔尚未發佈)
 
 **詳細文檔**: [alchemymind/00_overview.md](alchemymind/00_overview.md)
 
@@ -192,6 +194,7 @@ PrismaVision (SmartInsightEngine → Next/MCP → End Users)
 - [x] alchemymind/eidos.md
 - [x] alchemymind/thewatershed.md
 - [x] alchemymind/tapestry.md
+- [x] alchemymind/thetally.md
 - [x] prismavision/thejournalism.md
 - [x] prismavision/shiftstory.md
 - [x] stillflow/00_overview.md
@@ -307,6 +310,7 @@ PrismaVision (SmartInsightEngine → Next/MCP → End Users)
 | 1.3 | 2026-07-21 | Dustin | 新增 thejournalism，定位於 Layer 3 PrismaVision（資料消費側）|
 | 1.4 | 2026-12-22 | maple | 新增 groundswell（Layer 1）與 shiftstory（Layer 3）|
 | 1.5 | 2026-12-27 | maple | 新增 tapestry（Layer 2，測試中）|
+| 1.6 | 2026-12-30 | Dustin | 新增 thetally（Layer 2，對照檔尚未發佈）|
 
 ### 下一步
 - [ ] 各團隊補充 skeleton 文檔

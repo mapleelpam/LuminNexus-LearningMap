@@ -11,6 +11,7 @@
       "files": [
         "general/02_unix-linux-basics.md",
         "general/03_data-engineering.md",
+        "general/script-vs-cli.md",
         "general/ai-data-terminology.md",
         "general/supplement-industry-terminology.md",
         "general/classification-terminology.md",
@@ -27,6 +28,7 @@
         "general/claude-code-cli-discussion.md",
         "general/claude-code-cli-discussion-advanced.md",
         "general/claude-agent-skill.md",
+        "general/agent-first-cli-design.md",
         "general/contextops-discipline.md",
         "general/knowledge-management.md",
         "general/progressive-disclosure.md"

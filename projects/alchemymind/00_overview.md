@@ -3,8 +3,8 @@ title: "AlchemyMind - 資料處理與分析層概覽"
 type: overview
 status: active
 created: 2025-12-09
-updated: 2026-12-27
-version: "2.1"
+updated: 2026-12-30
+version: "2.2"
 project: LearningMap
 author: maple
 tags:
@@ -22,7 +22,7 @@ audience:
 summary: |
   AlchemyMind 層的入口頁：一張圖看懂 Factum、AmazonCopal、Formulary、Eidos、TheWeaver、SpiderWeb、
   Carboniferous、Seatearth 怎麼把原始資料加工成 .db，經 TheTap 交接，由 TheDistiller 匯總成 distiller.db，
-  再交給 TheWatershed、TheJournalism 等下游；另列測試中、還沒接上的 Tapestry。每個子系統一兩句加連結，並標出已退場的 TheRefinery 與舊 TheArgus。
+  再交給 TheWatershed、TheJournalism 等下游；另列測試中、還沒接上的 Tapestry，以及對照檔尚未發佈的 TheTally。每個子系統一兩句加連結，並標出已退場的 TheRefinery 與舊 TheArgus。
 ---
 
 # AlchemyMind - 資料處理與分析層概覽
@@ -73,6 +73,7 @@ graph LR
     subgraph S4[④ 下游]
         WA[TheWatershed<br/>市場地圖]
         DOWN[TheJournalism<br/>Astraline / Argus]
+        TT[TheTally<br/>社群用詞對到貨架<br/>對照檔尚未發佈]
     end
 
     AV -->|keepa.db| FA
@@ -96,6 +97,7 @@ graph LR
     DI -->|distiller.db| WA
     WA -->|watershed.db<br/>給下一版| DI
     DI -->|distiller.db| DOWN
+    DI -->|distiller.db| TT
 
     style DI fill:#fff3e0
 ```
@@ -156,6 +158,7 @@ TheDistiller 是這一層的**匯總點**：大部分上游的產出最後都流
 | [TheJournalism](../prismavision/thejournalism.md) | 市場分析與報導（PrismaVision 層） |
 | Astraline | 讀產品上架時間等生命週期資料（PrismaVision 層） |
 | Argus | 監控 `distiller.db` 的資料品質，發現問題開 issue 給 Distiller |
+| [TheTally](thetally.md)（對照檔尚未發佈） | 讀 Fugue 的社群用詞和 `distiller.db` 的貨架資料，產出預計給 Fugue 和 Astraline 用的對照檔；目前是未經人審的草稿 |
 
 ---
 
@@ -204,3 +207,4 @@ TheTap 每晚從 **GitHub 上的 `main` 分支**（正式版那一條）抓檔�
 | 1.2 | 2026-07-21 | Dustin | TheJournalism 改列 PrismaVision (Layer 3)，本層僅保留 TheDistiller 的下游出口與連結 |
 | 2.0 | 2026-10-19 | weiling | 原文大半過時，重整為入口頁：新增各 repo 關係全景圖與子系統一覽（補 TheTap、Formulary、SpiderWeb、AmazonCopal、Carboniferous、Seatearth、TheWatershed）；TheRefinery、舊 TheArgus、循環回饋架構改列「已退場」；新增 TheDistiller 與下游一節；移除未曾填寫的 Shared 與舊的處理能力、設計原則、關鍵概念各節 |
 | 2.1 | 2026-12-27 | maple | 新增 Tapestry（測試中）：子系統一覽與關係圖，Tapestry → TheDistiller 標為還沒接上 |
+| 2.2 | 2026-12-30 | Dustin | 新增 TheTally（對照檔尚未發佈）：下游一覽與關係圖 |

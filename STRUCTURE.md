@@ -23,6 +23,8 @@ LuminNexus-LearningMap/
 │   ├── 00_outline.md                 # 通用能力大綱
 │   ├── 02_unix-linux-basics.md       # Unix/Linux 基礎
 │   ├── 03_data-engineering.md        # 資料工程基礎
+│   ├── script-vs-cli.md              # Script 與 CLI 差在哪（以 TheTally 為例）
+│   ├── agent-first-cli-design.md     # 為 Agent 設計 CLI、MCP vs CLI 判準
 │   ├── ai-data-terminology.md        # Infer / Derive / Reasoning 術語
 │   ├── supplement-industry-terminology.md # 保健食品產業術語（標籤、成分角色、BI/BT/BP、voice）
 │   ├── classification-terminology.md # 分類體系術語（taxonomy / facet / realm / kind / macro）
