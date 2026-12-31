@@ -3,8 +3,8 @@ title: "General Learning Map - 通用核心能力大綱"
 type: outline
 status: active
 created: 2025-11-10
-updated: 2026-12-30
-version: "2.21"
+updated: 2026-12-31
+version: "2.22"
 project: LearningMap
 author: maple
 tags:
@@ -766,6 +766,7 @@ mindmap
 - [agent-work-forms.md](./agent-work-forms.md) - 與 Agent 協作的形態：Pairing / 委派 / 自主 Loop（實務層收頂）
 - [automation-trigger-and-wait.md](./automation-trigger-and-wait.md) - 自動化的觸發與等待：herdr 長輪詢、排程對帳與交件驗收
 - [stigmergy-trails-log.md](./stigmergy-trails-log.md) - 痕跡式協調（Stigmergy）：螞蟻、黏菌與 SOP.md 的 trails.log 衰減計分
+- [heuristic-learning.md](./heuristic-learning.md) - 啟發式學習（Heuristic Learning）：讓 AI 改程式，而不是訓練神經網路（資料蒐集，含影像類專案）
 - [atomization-context-isolation.md](./atomization-context-isolation.md) - 原子化＝Context 隔離：什麼時候切、什麼時候絕不能切（沙漏、L1–L4 複用、TheJournalism v4 案例）
 
 ### 工具設計
@@ -808,6 +809,7 @@ mindmap
 | 2.19 | 2026-12-08 | 參考文件索引收錄 automation-trigger-and-wait.md（herdr 長輪詢、排程對帳與交件驗收） | Dustin |
 | 2.20 | 2026-12-10 | 參考文件索引收錄 stigmergy-trails-log.md（痕跡式協調與 trails.log 衰減計分） | maple |
 | 2.21 | 2026-12-30 | 參考文件索引新增「工具設計」，收錄 script-vs-cli.md 與先前漏列的 agent-first-cli-design.md | Dustin |
+| 2.22 | 2026-12-31 | 參考文件索引收錄 heuristic-learning.md（啟發式學習資料蒐集） | maple |
 
 ---
 

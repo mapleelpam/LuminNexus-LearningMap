@@ -44,6 +44,7 @@ LuminNexus-LearningMap/
 │   ├── agent-work-forms.md           # Pairing/委派/自主 Loop（實務層收頂）
 │   ├── automation-trigger-and-wait.md # herdr 派工：長輪詢、排程對帳與交件驗收
 │   ├── stigmergy-trails-log.md       # 痕跡式協調（Stigmergy）與 trails.log 衰減計分
+│   ├── heuristic-learning.md         # 啟發式學習（HL）資料蒐集：AI 改程式而非訓練神經網路，含影像類專案
 │   ├── refactor-context-allocation.md # 重構的 Context 分配：無知的眼／狀況內／乾淨的手
 │   ├── atomization-context-isolation.md # 原子化＝Context 隔離：何時切、何時絕不能切
 │   ├── knowledge-management.md
